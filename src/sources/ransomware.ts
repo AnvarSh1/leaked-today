@@ -4,6 +4,12 @@ import { makeId } from "../dedupe";
 
 export const RANSOMWARE_URL = "https://api-pro.ransomware.live/victims/recent";
 
+/** Accepts a bare array or an object wrapping one (e.g. {"victims": [...]}). */
+export function unwrapList(json: unknown): unknown {
+  if (Array.isArray(json) || !json || typeof json !== "object") return json;
+  return Object.values(json as Record<string, unknown>).find(Array.isArray) ?? json;
+}
+
 /**
  * Converts Ransomware.live "recent victims" into incidents.
  *
@@ -13,6 +19,7 @@ export const RANSOMWARE_URL = "https://api-pro.ransomware.live/victims/recent";
  * leak site itself (.onion), screenshots, or AI-written descriptions.
  */
 export function parseRansomware(json: unknown, today: string, windowDays: number): Incident[] {
+  json = unwrapList(json);
   if (!Array.isArray(json)) return [];
   const cutoff = addDays(today, -windowDays);
   const out: Incident[] = [];
