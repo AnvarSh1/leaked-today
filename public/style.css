@@ -4,12 +4,13 @@
   font-weight: 100 900;
   font-display: swap;
 }
-:root { --fg: #111; --muted: #777; --line: #eee; --red: #d4202c; }
+:root { --fg: #111; --muted: #6b6b6b; --line: #eee; --red: #d4202c; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: #fff; color: var(--fg);
   font: 400 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size-adjust: from-font;
 }
 main { max-width: 600px; margin: 0 auto; padding: 56px 20px 80px; }
 a { color: inherit; text-decoration-color: #bbb; text-underline-offset: 2px; }
@@ -28,7 +29,7 @@ h2 { margin: 36px 0 4px; font-size: 12px; font-weight: 500; letter-spacing: .04e
 .status.confirmed { color: var(--fg); }
 .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
 details { margin-top: 6px; font-size: 13px; }
-summary { cursor: pointer; color: var(--muted); width: fit-content; }
+summary { cursor: pointer; color: var(--muted); width: fit-content; padding: 6px 0; }
 .sources { margin-top: 6px; }
 .sources li { padding: 3px 0; overflow-wrap: anywhere; }
 .muted { color: var(--muted); }

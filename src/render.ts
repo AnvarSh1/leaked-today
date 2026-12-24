@@ -121,6 +121,7 @@ export function renderPage(store: Store | null, now = new Date(), origin = ""): 
 <meta name="twitter:image" content="${esc(imageUrl)}">
 <meta name="twitter:image:alt" content="Your data was probably leaked today.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
