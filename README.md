@@ -1,4 +1,4 @@
-# leaked today
+# Leaked Today
 
 A minimal, open source aggregator of data leaks reported worldwide.
 One narrow column: *"Your data was probably leaked N times today."*, then a list
