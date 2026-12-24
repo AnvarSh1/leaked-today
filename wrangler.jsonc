@@ -20,8 +20,8 @@
 
   "vars": {
     "RETENTION_DAYS": "14",
-    // Identifies your deployment to upstream services. Add a contact URL or address.
-    "USER_AGENT": "leaked-today/1.0 (open source data-leak aggregator)"
+    // Sent to upstream services (HIBP requires an accurate user agent).
+    "USER_AGENT": "leaked-today/1.0 (+https://github.com/anvarsh1/leaked-today; open source data-leak aggregator)"
   },
 
   "observability": { "enabled": true }

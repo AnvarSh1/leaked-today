@@ -91,8 +91,8 @@ You connect the repository yourself; nothing here deploys automatically.
 4. **Add the secret**: Worker → Settings → Variables and Secrets → add secret
    `RANSOMWARE_LIVE_API_KEY`. (CLI: `npx wrangler secret put RANSOMWARE_LIVE_API_KEY`.)
    Without it the Ransomware.live source is skipped and everything else still works.
-5. **Set `USER_AGENT`** in `wrangler.jsonc` (`vars`) to something that identifies your deployment,
-   ideally with a contact URL or address. HIBP asks for an accurate user agent.
+5. `USER_AGENT` is preset in `wrangler.jsonc` (`vars`) and points at this repository. If you fork,
+   change it to identify your deployment (a contact URL or address is ideal). HIBP asks for an accurate user agent.
 6. **Update the credit link** `REPO_URL` in `src/render.ts` if you fork.
 7. Open the site. The first visit triggers a first fetch; after that the cron keeps it fresh.
    Add a custom domain under Worker → Settings → Domains & Routes if you like.
