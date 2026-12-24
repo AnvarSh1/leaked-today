@@ -72,12 +72,16 @@ export async function runIngest(env: Env, now = new Date()): Promise<Store> {
 
   // Non-news first, so headlines can be attached to what they found.
   for (const job of [...JOBS.filter((j) => !j.news), ...JOBS.filter((j) => j.news)]) {
-    if (job.enabled && !job.enabled(env)) continue;
+    if (job.enabled && !job.enabled(env)) {
+      console.warn(`source ${job.id} disabled: required secret is not set`);
+      continue;
+    }
     const last = lastFetched[job.id] ? Date.parse(lastFetched[job.id]) : 0;
     if (now.getTime() - last < job.every) continue;
     try {
       const recentKnown = incidents.filter((i) => i.date >= new Date(now.getTime() - 7 * 86_400_000).toISOString().slice(0, 10));
       const found = await job.run(env, today, recentKnown);
+      console.log(`source ${job.id}: ${found.length} incidents`);
       incidents = mergeIncidents(incidents, found);
       lastFetched[job.id] = now.toISOString();
     } catch (err) {

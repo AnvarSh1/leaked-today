@@ -54,6 +54,10 @@ describe("parseRansomware", () => {
     expect(out[1].country).toBeUndefined();
   });
 
+  it("accepts a response that wraps the list in an object", () => {
+    expect(parseRansomware({ count: 2, victims: victims }, TODAY, 7)).toHaveLength(2);
+  });
+
   it("never stores leak-site links, screenshots or descriptions", () => {
     const json = JSON.stringify(parseRansomware(victims, TODAY, 7));
     expect(json).not.toContain(".onion");
