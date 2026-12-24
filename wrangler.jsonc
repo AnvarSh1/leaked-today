@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leaked-today",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // Static files (CSS, font, favicon) are served from ./public.
+  // The Worker runs first only for "/", where it renders the page from KV.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"]
+  },
+
+  // Fetch every 30 minutes. Ransomware.live caches for 30 minutes, so do not go faster.
+  "triggers": { "crons": ["*/30 * * * *"] },
+
+  // No "id": Wrangler creates this namespace on first deploy (Workers Builds included).
+  "kv_namespaces": [{ "binding": "LEAKS" }],
+
+  "vars": {
+    "RETENTION_DAYS": "14",
+    // Identifies your deployment to upstream services. Add a contact URL or address.
+    "USER_AGENT": "leaked-today/1.0 (open source data-leak aggregator)"
+  },
+
+  "observability": { "enabled": true }
+}
