@@ -15,7 +15,11 @@ async function get(env: Env, url: string, headers: Record<string, string> = {}):
     headers: { "user-agent": env.USER_AGENT || DEFAULT_UA, ...headers },
     signal: AbortSignal.timeout(20_000),
   });
-  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  if (!res.ok) {
+    // Include a short snippet of the reply: it says *why* (e.g. "Invalid API key" vs a block page).
+    const body = (await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200);
+    throw new Error(`${url} -> HTTP ${res.status} ${body}`);
+  }
   return res;
 }
 
@@ -42,7 +46,7 @@ const JOBS: Job[] = [
     enabled: (env) => Boolean(env.RANSOMWARE_LIVE_API_KEY),
     run: async (env, today) =>
       parseRansomware(
-        await (await get(env, RANSOMWARE_URL, { "x-api-key": env.RANSOMWARE_LIVE_API_KEY! })).json(),
+        await (await get(env, RANSOMWARE_URL, { "x-api-key": env.RANSOMWARE_LIVE_API_KEY!.trim() })).json(),
         today,
         INGEST_WINDOW_DAYS,
       ),
