@@ -17,7 +17,7 @@ export default {
       ctx.waitUntil(runIngest(env).catch((e) => console.error("bootstrap failed", e)));
     }
 
-    return new Response(renderPage(store), {
+    return new Response(renderPage(store, new Date(), url.origin), {
       headers: {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=60, s-maxage=300",

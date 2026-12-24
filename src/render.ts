@@ -66,7 +66,10 @@ export function countToday(incidents: Incident[], today: string): number {
   return incidents.filter((i) => i.date === today).length;
 }
 
-export function renderPage(store: Store | null, now = new Date()): string {
+const SITE_NAME = "Leaked Today";
+const DESCRIPTION = "An open source aggregator of data leaks reported worldwide. Attacker claims are labelled unverified.";
+
+export function renderPage(store: Store | null, now = new Date(), origin = ""): string {
   const today = now.toISOString().slice(0, 10);
   const incidents = store?.incidents ?? [];
   const n = countToday(incidents, today);
@@ -85,6 +88,10 @@ export function renderPage(store: Store | null, now = new Date()): string {
     );
   }
 
+  const title = `Leaked today: ${n} data leak${n === 1 ? "" : "s"} reported`;
+  const pageUrl = `${origin}/`;
+  const imageUrl = `${origin}/og-image.png`;
+
   const updated = store ? new Date(store.updatedAt).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "not yet";
 
   return `<!doctype html>
@@ -92,8 +99,27 @@ export function renderPage(store: Store | null, now = new Date()): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leaked today: ${n} data leak${n === 1 ? "" : "s"} reported</title>
-<meta name="description" content="An open source aggregator of data leaks reported worldwide. Attacker claims are labelled unverified.">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(DESCRIPTION)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="${esc(pageUrl)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(DESCRIPTION)}">
+<meta property="og:url" content="${esc(pageUrl)}">
+<meta property="og:image" content="${esc(imageUrl)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your data was probably leaked today.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(DESCRIPTION)}">
+<meta name="twitter:image" content="${esc(imageUrl)}">
+<meta name="twitter:image:alt" content="Your data was probably leaked today.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
